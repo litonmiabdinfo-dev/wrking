@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Polo Shirt – Individual Part Calculators</title>
+<style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px; }
+    .section { background:#fff; padding:18px; margin-bottom:18px; border-radius:10px; width:420px; }
+    input { width:100%; padding:8px; margin:6px 0; }
+    button { width:100%; padding:10px; margin-top:10px; cursor:pointer; }
+    .result { background:#e8ffe8; padding:12px; margin-top:10px; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<h2>Polo Shirt Consumption – Individual Calculators</h2>
+<p>প্রতিটি অংশের জন্য আলাদা ক্যালকুলেটর দেওয়া হলো যাতে আপনি সহজে হিসাব করতে পারেন।</p>
+
+<!-- COLLAR -->
+<div class="section">
+<h3>Collar Consumption</h3>
+<input id="cl" type="number" placeholder="Collar Length (cm)">
+<input id="cw" type="number" placeholder="Collar Width (cm)">
+<input id="cgsm" type="number" placeholder="GSM">
+<button onclick="calcCollar()">Calculate Collar</button>
+<div id="outCollar" class="result"></div>
+</div>
+
+<!-- CUFF -->
+<div class="section">
+<h3>Cuff Consumption</h3>
+<input id="cfl" type="number" placeholder="Cuff Length (cm)">
+<input id="cfw" type="number" placeholder="Cuff Width (cm)">
+<input id="cugsm" type="number" placeholder="GSM">
+<button onclick="calcCuff()">Calculate Cuff</button>
+<div id="outCuff" class="result"></div>
+</div>
+
+<!-- POCKET -->
+<div class="section">
+<h3>Pocket Consumption</h3>
+<input id="pl" type="number" placeholder="Pocket Length (cm)">
+<input id="pw" type="number" placeholder="Pocket Width (cm)">
+<input id="pgsm" type="number" placeholder="GSM">
+<button onclick="calcPocket()">Calculate Pocket</button>
+<div id="outPocket" class="result"></div>
+</div>
+
+<!-- HALF-MOON -->
+<div class="section">
+<h3>Half-Moon Consumption</h3>
+<input id="hl" type="number" placeholder="Half-Moon Length (cm)">
+<input id="hw" type="number" placeholder="Half-Moon Width (cm)">
+<input id="hgsm" type="number" placeholder="GSM">
+<button onclick="calcHalfMoon()">Calculate Half-Moon</button>
+<div id="outHalf" class="result"></div>
+</div>
+
+<script>
+function calcCollar(){
+    let L = +document.getElementById('cl').value;
+    let W = +document.getElementById('cw').value;
+    let gsm = +document.getElementById('cgsm').value;
+    let result = (L * W * 12 * gsm) / 10000000;
+    document.getElementById('outCollar').innerHTML = result.toFixed(4) + " kg/dozen";
+}
+
+function calcCuff(){
+    let L = +document.getElementById('cfl').value;
+    let W = +document.getElementById('cfw').value;
+    let gsm = +document.getElementById('cugsm').value;
+    // Cuff-এর সঠিক ফর্মুলা: L * W * GSM * 2 * 12 / 10000000
+    let result = (L * W * gsm * 2 * 12) / 10000000;
+    document.getElementById('outCuff').innerHTML = result.toFixed(4) + " kg/dozen";
+}
+
+function calcPocket(){
+    let L = +document.getElementById('pl').value;
+    let W = +document.getElementById('pw').value;
+    let gsm = +document.getElementById('pgsm').value;
+    let result = (L * W * 12 * gsm) / 10000000;
+    document.getElementById('outPocket').innerHTML = result.toFixed(4) + " kg/dozen";
+}
+
+function calcHalfMoon(){
+    let L = +document.getElementById('hl').value;
+    let W = +document.getElementById('hw').value;
+    let gsm = +document.getElementById('hgsm').value;
+    let result = (L * W * 12 * gsm) / 10000000;
+    document.getElementById('outHalf').innerHTML = result.toFixed(4) + " kg/dozen";
+}
+</script>
+
+</body>
+</html>

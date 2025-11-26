@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Polo Shirt Fabric Consumption Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+        }
+        button {
+            width: 100%;
+            background: #0077ff;
+            padding: 12px;
+            font-size: 18px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #005fcc;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f7faff;
+            border-left: 5px solid #0077ff;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #003d80;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧮 Polo Shirt Fabric Consumption Calculator</h2>
+
+    <label>Total Order Quantity:</label>
+    <input type="number" id="qty">
+
+    <label>Fabric GSM:</label>
+    <input type="number" id="gsm">
+
+    <label>Body Length:</label>
+    <input type="number" id="body">
+
+    <label>Sleeve Length:</label>
+    <input type="number" id="sleeve">
+
+    <label>½ Chest Width:</label>
+    <input type="number" id="chest">
+
+    <label>Body & Sleeve Allowance:</label>
+    <input type="number" id="allowBS">
+
+    <label>Chest Allowance:</label>
+    <input type="number" id="allowChest">
+
+    <label>Wastage (Example: 0.05):</label>
+    <input type="number" step="0.01" id="wastage">
+
+    <button onclick="calculate()">Calculate Total Consumption</button>
+
+    <div id="result" class="result-box" style="display:none;"></div>
+</div>
+
+<script>
+function calculate() {
+    let qty = parseFloat(document.getElementById("qty").value);
+    let gsm = parseFloat(document.getElementById("gsm").value);
+    let body = parseFloat(document.getElementById("body").value);
+    let sleeve = parseFloat(document.getElementById("sleeve").value);
+    let chest = parseFloat(document.getElementById("chest").value);
+    let allowBS = parseFloat(document.getElementById("allowBS").value);
+    let allowChest = parseFloat(document.getElementById("allowChest").value);
+    let wastage = parseFloat(document.getElementById("wastage").value);
+
+    // Step Calculation
+    let totalLength = body + sleeve + allowBS;
+    let totalWidth = chest + allowChest;
+    let area = totalLength * totalWidth * 2;
+
+    let weightPiece = (area * gsm) / 10000000;
+    let totalWeight = weightPiece * qty * (1 + wastage);
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+        "মোট Fabric Consumption: " + totalWeight.toFixed(4) + " kg";
+}
+</script>
+
+</body>
+</html>

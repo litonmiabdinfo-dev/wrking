@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলা গার্মেন্টস ক্যালকুলেটর</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: ltr;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .calculator {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e1e1e1;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        
+        .input-group h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        .formula {
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+            border-left: 4px solid #4a6491;
+        }
+        
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: #4a6491;
+            box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #3a5481, #1c2e40);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results {
+            margin-top: 25px;
+            display: none;
+        }
+        
+        .result-card {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #4a6491;
+        }
+        
+        .result-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .calculation-steps {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .input-row {
+                flex-direction: column;
+            }
+            
+            .input-field {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>গার্মেন্টস ক্যালকুলেশন সিস্টেম</h1>
+            <p>সঠিকভাবে কাপড়ের পরিমাণ নির্ণয় করুন</p>
+        </div>
+        
+        <div class="calculator">
+            <div class="input-group">
+                <h3>ফরমুলা ১: মূল ক্যালকুলেশন (১০,০০০,০০০ দ্বারা বিভক্ত)</h3>
+                <div class="formula">
+                    ((IL + CFR + WBW + Allowances) × (HTC + Allowance) × 4 × GSM × 12) / 10,000,000 + 5% অপচয়
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="il1">IL (ইনসাইড লেগ)</label>
+                        <input type="number" id="il1" placeholder="ইনসাইড লেগ মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="cfr1">CFR (সেন্ট্রার ফ্রন্ট রাইজ)</label>
+                        <input type="number" id="cfr1" placeholder="CFR মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="wbw1">WBW (ওয়েস্ট ব্যান্ড উইডথ)</label>
+                        <input type="number" id="wbw1" placeholder="WBW মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="allowances1">Allowances (অতিরিক্ত অংশ)</label>
+                        <input type="number" id="allowances1" placeholder="Allowances মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="htc1">HTC (হাফ থাই চেস্ট)</label>
+                        <input type="number" id="htc1" placeholder="HTC মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="allowance1">Allowance (অতিরিক্ত)</label>
+                        <input type="number" id="allowance1" placeholder="Allowance মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="gsm1">GSM (গ্রাম প্রতি বর্গ মিটার)</label>
+                        <input type="number" id="gsm1" placeholder="GSM মান লিখুন">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <h3>ফরমুলা ২: মূল ক্যালকুলেশন (১৫,৫০,০০০ দ্বারা বিভক্ত)</h3>
+                <div class="formula">
+                    ((IL + CFR + WBW + Allowances) × (HTC + Allowance) × 4 × GSM × 12) / 15,50,000 + 5% অপচয়
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="il2">IL (ইনসাইড লেগ)</label>
+                        <input type="number" id="il2" placeholder="ইনসাইড লেগ মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="cfr2">CFR (সেন্ট্রার ফ্রন্ট রাইজ)</label>
+                        <input type="number" id="cfr2" placeholder="CFR মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="wbw2">WBW (ওয়েস্ট ব্যান্ড উইডথ)</label>
+                        <input type="number" id="wbw2" placeholder="WBW মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="allowances2">Allowances (অতিরিক্ত অংশ)</label>
+                        <input type="number" id="allowances2" placeholder="Allowances মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="htc2">HTC (হাফ থাই চেস্ট)</label>
+                        <input type="number" id="htc2" placeholder="HTC মান লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="allowance2">Allowance (অতিরিক্ত)</label>
+                        <input type="number" id="allowance2" placeholder="Allowance মান লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="gsm2">GSM (গ্রাম প্রতি বর্গ মিটার)</label>
+                        <input type="number" id="gsm2" placeholder="GSM মান লিখুন">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <h3>ফরমুলা ৩: পকেট ক্যালকুলেশন (১০,০০০,০০০ দ্বারা বিভক্ত)</h3>
+                <div class="formula">
+                    ((Pocket Length) × Pocket Width × 4 × GSM × 12) / 10,000,000 + 5% অপচয়
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="pocketLength3">পকেট দৈর্ঘ্য</label>
+                        <input type="number" id="pocketLength3" placeholder="পকেট দৈর্ঘ্য লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="pocketWidth3">পকেট প্রস্থ</label>
+                        <input type="number" id="pocketWidth3" placeholder="পকেট প্রস্থ লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="gsm3">GSM (গ্রাম প্রতি বর্গ মিটার)</label>
+                        <input type="number" id="gsm3" placeholder="GSM মান লিখুন">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <h3>ফরমুলা ৪: পকেট ক্যালকুলেশন (১৫,৫০,০০০ দ্বারা বিভক্ত)</h3>
+                <div class="formula">
+                    ((Pocket Length) × Pocket Width × 4 × GSM × 12) / 15,50,000 + 5% অপচয়
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="pocketLength4">পকেট দৈর্ঘ্য</label>
+                        <input type="number" id="pocketLength4" placeholder="পকেট দৈর্ঘ্য লিখুন">
+                    </div>
+                    <div class="input-field">
+                        <label for="pocketWidth4">পকেট প্রস্থ</label>
+                        <input type="number" id="pocketWidth4" placeholder="পকেট প্রস্থ লিখুন">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="gsm4">GSM (গ্রাম প্রতি বর্গ মিটার)</label>
+                        <input type="number" id="gsm4" placeholder="GSM মান লিখুন">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="calculateAll()">সমস্ত হিসাব করুন</button>
+            
+            <div class="results" id="results">
+                <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">হিসাবের ফলাফল</h3>
+                
+                <div class="result-card">
+                    <h4>ফরমুলা ১ এর ফলাফল</h4>
+                    <div class="result-value" id="result1">-</div>
+                    <div class="calculation-steps" id="steps1"></div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>ফরমুলা ২ এর ফলাফল</h4>
+                    <div class="result-value" id="result2">-</div>
+                    <div class="calculation-steps" id="steps2"></div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>ফরমুলা ৩ এর ফলাফল</h4>
+                    <div class="result-value" id="result3">-</div>
+                    <div class="calculation-steps" id="steps3"></div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>ফরমুলা ৪ এর ফলাফল</h4>
+                    <div class="result-value" id="result4">-</div>
+                    <div class="calculation-steps" id="steps4"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>এই ক্যালকুলেটরটি আপনার গার্মেন্টস ব্যবসায় সঠিক হিসাব নিকাশে সহায়তা করবে</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateAll() {
+            // Formula 1 Calculation
+            const il1 = parseFloat(document.getElementById('il1').value) || 0;
+            const cfr1 = parseFloat(document.getElementById('cfr1').value) || 0;
+            const wbw1 = parseFloat(document.getElementById('wbw1').value) || 0;
+            const allowances1 = parseFloat(document.getElementById('allowances1').value) || 0;
+            const htc1 = parseFloat(document.getElementById('htc1').value) || 0;
+            const allowance1 = parseFloat(document.getElementById('allowance1').value) || 0;
+            const gsm1 = parseFloat(document.getElementById('gsm1').value) || 0;
+            
+            const sum1 = il1 + cfr1 + wbw1 + allowances1;
+            const sum2 = htc1 + allowance1;
+            const numerator1 = sum1 * sum2 * 4 * gsm1 * 12;
+            const resultWithoutWastage1 = numerator1 / 10000000;
+            const wastage1 = resultWithoutWastage1 * 0.05;
+            const finalResult1 = resultWithoutWastage1 + wastage1;
+            
+            document.getElementById('result1').textContent = finalResult1.toFixed(6);
+            document.getElementById('steps1').innerHTML = `
+                গণনা ধাপ: (${il1} + ${cfr1} + ${wbw1} + ${allowances1}) × (${htc1} + ${allowance1}) × 4 × ${gsm1} × 12 = ${numerator1}<br>
+                ${numerator1} / 10,000,000 = ${resultWithoutWastage1.toFixed(6)}<br>
+                5% অপচয়: ${wastage1.toFixed(6)}<br>
+                চূড়ান্ত ফলাফল: ${finalResult1.toFixed(6)}
+            `;
+            
+            // Formula 2 Calculation
+            const il2 = parseFloat(document.getElementById('il2').value) || 0;
+            const cfr2 = parseFloat(document.getElementById('cfr2').value) || 0;
+            const wbw2 = parseFloat(document.getElementById('wbw2').value) || 0;
+            const allowances2 = parseFloat(document.getElementById('allowances2').value) || 0;
+            const htc2 = parseFloat(document.getElementById('htc2').value) || 0;
+            const allowance2 = parseFloat(document.getElementById('allowance2').value) || 0;
+            const gsm2 = parseFloat(document.getElementById('gsm2').value) || 0;
+            
+            const sum1_2 = il2 + cfr2 + wbw2 + allowances2;
+            const sum2_2 = htc2 + allowance2;
+            const numerator2 = sum1_2 * sum2_2 * 4 * gsm2 * 12;
+            const resultWithoutWastage2 = numerator2 / 1550000;
+            const wastage2 = resultWithoutWastage2 * 0.05;
+            const finalResult2 = resultWithoutWastage2 + wastage2;
+            
+            document.getElementById('result2').textContent = finalResult2.toFixed(6);
+            document.getElementById('steps2').innerHTML = `
+                গণনা ধাপ: (${il2} + ${cfr2} + ${wbw2} + ${allowances2}) × (${htc2} + ${allowance2}) × 4 × ${gsm2} × 12 = ${numerator2}<br>
+                ${numerator2} / 1,550,000 = ${resultWithoutWastage2.toFixed(6)}<br>
+                5% অপচয়: ${wastage2.toFixed(6)}<br>
+                চূড়ান্ত ফলাফল: ${finalResult2.toFixed(6)}
+            `;
+            
+            // Formula 3 Calculation
+            const pocketLength3 = parseFloat(document.getElementById('pocketLength3').value) || 0;
+            const pocketWidth3 = parseFloat(document.getElementById('pocketWidth3').value) || 0;
+            const gsm3 = parseFloat(document.getElementById('gsm3').value) || 0;
+            
+            const numerator3 = pocketLength3 * pocketWidth3 * 4 * gsm3 * 12;
+            const resultWithoutWastage3 = numerator3 / 10000000;
+            const wastage3 = resultWithoutWastage3 * 0.05;
+            const finalResult3 = resultWithoutWastage3 + wastage3;
+            
+            document.getElementById('result3').textContent = finalResult3.toFixed(6);
+            document.getElementById('steps3').innerHTML = `
+                গণনা ধাপ: ${pocketLength3} × ${pocketWidth3} × 4 × ${gsm3} × 12 = ${numerator3}<br>
+                ${numerator3} / 10,000,000 = ${resultWithoutWastage3.toFixed(6)}<br>
+                5% অপচয়: ${wastage3.toFixed(6)}<br>
+                চূড়ান্ত ফলাফল: ${finalResult3.toFixed(6)}
+            `;
+            
+            // Formula 4 Calculation
+            const pocketLength4 = parseFloat(document.getElementById('pocketLength4').value) || 0;
+            const pocketWidth4 = parseFloat(document.getElementById('pocketWidth4').value) || 0;
+            const gsm4 = parseFloat(document.getElementById('gsm4').value) || 0;
+            
+            const numerator4 = pocketLength4 * pocketWidth4 * 4 * gsm4 * 12;
+            const resultWithoutWastage4 = numerator4 / 1550000;
+            const wastage4 = resultWithoutWastage4 * 0.05;
+            const finalResult4 = resultWithoutWastage4 + wastage4;
+            
+            document.getElementById('result4').textContent = finalResult4.toFixed(6);
+            document.getElementById('steps4').innerHTML = `
+                গণনা ধাপ: ${pocketLength4} × ${pocketWidth4} × 4 × ${gsm4} × 12 = ${numerator4}<br>
+                ${numerator4} / 1,550,000 = ${resultWithoutWastage4.toFixed(6)}<br>
+                5% অপচয়: ${wastage4.toFixed(6)}<br>
+                চূড়ান্ত ফলাফল: ${finalResult4.toFixed(6)}
+            `;
+            
+            // Show results section
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

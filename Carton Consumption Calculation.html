@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carton Consumption Calculator</title>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #f59e0b;
+            --light: #faf5ff;
+            --dark: #1e1b4b;
+            --text: #374151;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .header {
+            background: var(--header-bg);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 17px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .card-title i {
+            color: var(--primary);
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 15px;
+        }
+        
+        input[type="number"] {
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .result-value {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .total-result {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .total-label {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .total-value {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .formula-section {
+            margin-top: 30px;
+        }
+        
+        pre {
+            background: #0f1720;
+            color: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+            overflow: auto;
+            font-size: 14px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        pre:hover {
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .muted {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background: #fffbeb;
+            border-left: 4px solid var(--secondary);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .info-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .info-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        
+        .formula-display {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .allowance-explanation {
+            background: #e0f2fe;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #0284c7;
+        }
+        
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📦 কার্টন কনসাম্পশন ক্যালকুলেটর</h1>
+        <p>সঠিক সূত্রে কার্টন খরচ হিসাব করুন - দুটি আলাদা অলাউন্স সহ</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('calculator')">ক্যালকুলেটর</div>
+            <div class="tab" onclick="switchTab('formula')">সূত্র ও ব্যাখ্যা</div>
+            <div class="tab" onclick="switchTab('info')">গুরুত্বপূর্ণ তথ্য</div>
+        </div>
+
+        <div id="calculator" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title"><i>📝</i> ইনপুট ডাটা</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="length">কার্টন দৈর্ঘ্য (সেমি)</label>
+                        <input id="length" type="number" value="80" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="width">কার্টন প্রস্থ (সেমি)</label>
+                        <input id="width" type="number" value="60" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">কার্টন উচ্চতা (সেমি)</label>
+                        <input id="height" type="number" value="40" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="allowance1">অলাউন্স ১ - Length & Width (সেমি)</label>
+                        <input id="allowance1" type="number" value="6" />
+                        <small style="color: #64748b; margin-top: 5px;">দৈর্ঘ্য ও প্রস্থের জন্য অলাউন্স</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="allowance2">অলাউন্স ২ - Height (সেমি)</label>
+                        <input id="allowance2" type="number" value="4" />
+                        <small style="color: #64748b; margin-top: 5px;">উচ্চতার জন্য অলাউন্স</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="totalCartons">মোট কার্টন সংখ্যা</label>
+                        <input id="totalCartons" type="number" value="500" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ratePerSqm">প্রতি বর্গমিটার দাম (৳)</label>
+                        <input id="ratePerSqm" type="number" value="80" />
+                    </div>
+                </div>
+
+                <button onclick="calculateCarton()">
+                    <i>🧮</i> কার্টন কনসাম্পশন হিসাব করুন
+                </button>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title"><i>📊</i> রেজাল্ট</h2>
+                <div id="outputs">
+                    <div class="muted">Calculate বাটনে ক্লিক করুন রেজাল্ট দেখতে</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="formula" class="tab-content">
+            <div class="card">
+                <h2 class="card-title"><i>🔢</i> কার্টন কনসাম্পশন সূত্র</h2>
+                
+                <div class="formula-display">
+                    ((L + W + A1) × (W + H + A2) × 2) ÷ 10000
+                </div>
+                
+                <div class="allowance-explanation">
+                    <h3>দুটি অলাউন্স কেন?</h3>
+                    <p><strong>অলাউন্স ১ (A1):</strong> দৈর্ঘ্য ও প্রস্থের জন্য ব্যবহার হয় - কার্টনের ভিত্তি অংশের কাটিং ও জোড়ার জন্য</p>
+                    <p><strong>অলাউন্স ২ (A2):</strong> উচ্চতার জন্য ব্যবহার হয় - কার্টনের পাশের দেয়ালের কাটিং ও জোড়ার জন্য</p>
+                    <p>কার্টনের ডিজাইনে এই দুটি অংশ আলাদাভাবে কাটা হয়, তাই আলাদা অলাউন্স প্রয়োজন।</p>
+                </div>
+                
+                <div class="muted">নিচে দেখানো প্রতিটি লাইন ক্লিক করলে সংশ্লিষ্ট মান কপি করা হবে।</div>
+                <pre id="formulaArea">-</pre>
+            </div>
+        </div>
+
+        <div id="info" class="tab-content">
+            <div class="card">
+                <h2 class="card-title"><i>ℹ️</i> কার্টন কনসাম্পশন সম্পর্কিত তথ্য</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i>📏</i> দুটি অলাউন্সের কারণ</h3>
+                        <p>কার্টন তৈরি করার সময় দুটি আলাদা অংশে কাটা হয় - ভিত্তি অংশ (Length × Width) এবং পাশের দেয়াল (Width × Height)। এই দুটি অংশের কাটিং ও জোড়ার প্রয়োজনীয়তা ভিন্ন, তাই অলাউন্সও ভিন্ন হয়।</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i>📊</i> সূত্রের গাণিতিক ব্যাখ্যা</h3>
+                        <p>সূত্রটি কার্টনের সম্পূর্ণ ক্ষেত্রফল বর্গমিটারে বের করে। প্রথম অংশ (L+W+A1) এবং দ্বিতীয় অংশ (W+H+A2) গুণ করে 2 দিয়ে গুণ করা হয় কারণ কার্টনের দুটি সেট থাকে (ঊর্ধ্বমুখী এবং নিম্নমুখী)।</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i>✂️</i> অলাউন্সের সাধারণ মান</h3>
+                        <p>সাধারণত A1 (দৈর্ঘ্য ও প্রস্থের অলাউন্স) ৪-৮ সেমি এবং A2 (উচ্চতার অলাউন্স) ৩-৬ সেমি হয়। কার্টনের ধরন এবং উৎপাদন পদ্ধতি অনুযায়ী এই মান পরিবর্তন হতে পারে।</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i>🔍</i> সূত্র যাচাইয়ের উদাহরণ</h3>
+                        <p>আপনার দেওয়া উদাহরণ: L=80, W=60, H=40, A1=6, A2=4<br>
+                        গণনা: ((80+60+6)×(60+40+4)×2)/10000 = (146×104×2)/10000 = 30368/10000 = 3.0368 m²</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fmt(n) {
+            return Number((+n).toFixed(6));
+        }
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to the clicked tab
+            event.target.classList.add('active');
+        }
+
+        function calculateCarton() {
+            const length = Number(document.getElementById('length').value) || 0;
+            const width = Number(document.getElementById('width').value) || 0;
+            const height = Number(document.getElementById('height').value) || 0;
+            const allowance1 = Number(document.getElementById('allowance1').value) || 0;
+            const allowance2 = Number(document.getElementById('allowance2').value) || 0;
+            const totalCartons = Number(document.getElementById('totalCartons').value) || 0;
+            const ratePerSqm = Number(document.getElementById('ratePerSqm').value) || 0;
+
+            // Correct formula with two allowances
+            const part1 = length + width + allowance1;
+            const part2 = width + height + allowance2;
+            const areaPerCarton = (part1 * part2 * 2) / 10000; // in square meters
+            
+            const totalArea = areaPerCarton * totalCartons;
+            const totalCost = totalArea * ratePerSqm;
+
+            // Prepare outputs
+            const out = document.getElementById('outputs');
+            out.innerHTML = `
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">দৈর্ঘ্য + প্রস্থ + অলাউন্স ১</span>
+                        <span class="result-value">${length} + ${width} + ${allowance1} = ${fmt(part1)} cm</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">প্রস্থ + উচ্চতা + অলাউন্স ২</span>
+                        <span class="result-value">${width} + ${height} + ${allowance2} = ${fmt(part2)} cm</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">প্রতি কার্টনের ক্ষেত্রফল</span>
+                        <span class="result-value">${fmt(areaPerCarton)} m²</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">মোট কার্টন সংখ্যা</span>
+                        <span class="result-value">${totalCartons} pcs</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">প্রতি বর্গমিটার দাম</span>
+                        <span class="result-value">৳ ${ratePerSqm}</span>
+                    </div>
+                </div>
+                <div class="total-result">
+                    <div class="total-label">মোট কার্টনের ক্ষেত্রফল</div>
+                    <div class="total-value">${totalArea.toFixed(4)} m²</div>
+                    <div style="margin-top: 10px; font-size: 20px;">মোট খরচ: ৳ ${totalCost.toFixed(2)}</div>
+                </div>
+            `;
+
+            // Formula text
+            const formulaText = `
+1) প্রথম অংশ = দৈর্ঘ্য + প্রস্থ + অলাউন্স ১
+   = ${length} + ${width} + ${allowance1} = ${fmt(part1)} cm
+
+2) দ্বিতীয় অংশ = প্রস্থ + উচ্চতা + অলাউন্স ২
+   = ${width} + ${height} + ${allowance2} = ${fmt(part2)} cm
+
+3) প্রতি কার্টনের ক্ষেত্রফল (m²) = (প্রথম অংশ × দ্বিতীয় অংশ × 2) / ১০,০০০
+   = (${fmt(part1)} × ${fmt(part2)} × 2) / 10000 = ${fmt(areaPerCarton)} m²
+
+4) মোট ক্ষেত্রফল = প্রতি কার্টনের ক্ষেত্রফল × মোট কার্টন সংখ্যা
+   = ${fmt(areaPerCarton)} × ${totalCartons} = ${totalArea.toFixed(4)} m²
+
+5) মোট খরচ = মোট ক্ষেত্রফল × প্রতি বর্গমিটার দাম
+   = ${totalArea.toFixed(4)} × ${ratePerSqm} = ৳ ${totalCost.toFixed(2)}
+
+(আপনি এই ব্লক থেকে স্টেপগুলো কপি করে নেবেন — প্রতিটি লাইন ক্লিক করলে ক্লিপবোর্ডে কপি হবে)
+`;
+
+            const formulaArea = document.getElementById('formulaArea');
+            formulaArea.textContent = formulaText;
+
+            // add click-to-copy on pre
+            formulaArea.onclick = function() {
+                navigator.clipboard.writeText(formulaArea.textContent).then(() => {
+                    alert('সূত্র কপি হয়েছে ক্লিপবোর্ডে');
+                });
+            }
+        }
+
+        // initial calculate
+        calculateCarton();
+    </script>
+</body>
+</html>

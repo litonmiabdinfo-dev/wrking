@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woven Shirt Fabric Consumption Calculator</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .input-section, .results-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            color: var(--primary);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .part-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .part-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .part-title i {
+            margin-right: 10px;
+        }
+        
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-calculate {
+            background: var(--success);
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-calculate:hover {
+            background: #27ae60;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .result-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .result-title {
+            font-size: 0.9rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .result-unit {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .total-consumption {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .total-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .total-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .formula-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .formula-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .formula {
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Woven Shirt Fabric Consumption Calculator</h1>
+            <p class="subtitle">Calculate fabric requirements for woven shirts with precision</p>
+        </header>
+        
+        <div class="calculator-container">
+            <div class="input-section">
+                <h2 class="section-title">Measurement Inputs</h2>
+                
+                <div class="input-group">
+                    <label for="fabricWidth">Fabric Width (inches)</label>
+                    <input type="number" id="fabricWidth" value="44" min="1" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="wastage">Wastage Percentage (%)</label>
+                    <input type="number" id="wastage" value="5" min="0" max="100" step="0.1">
+                </div>
+                
+                <div class="part-section">
+                    <h3 class="part-title">Body Part</h3>
+                    <div class="measurement-grid">
+                        <div class="input-group">
+                            <label for="bodyLength">Body Length (inches)</label>
+                            <input type="number" id="bodyLength" value="30" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="bodyLengthAllowance">Allowance (inches)</label>
+                            <input type="number" id="bodyLengthAllowance" value="1" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="chest">1/2 Chest (inches)</label>
+                            <input type="number" id="chest" value="22" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="chestAllowance">Allowance (inches)</label>
+                            <input type="number" id="chestAllowance" value="1" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="part-section">
+                    <h3 class="part-title">Sleeve Part</h3>
+                    <div class="measurement-grid">
+                        <div class="input-group">
+                            <label for="sleeveLength">Sleeve Length (inches)</label>
+                            <input type="number" id="sleeveLength" value="25" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="sleeveLengthAllowance">Allowance (inches)</label>
+                            <input type="number" id="sleeveLengthAllowance" value="1" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="armhole">Armhole Straight (inches)</label>
+                            <input type="number" id="armhole" value="10" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="armholeAllowance">Allowance (inches)</label>
+                            <input type="number" id="armholeAllowance" value="1" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="part-section">
+                    <h3 class="part-title">Collar Part</h3>
+                    <div class="measurement-grid">
+                        <div class="input-group">
+                            <label for="collarLength">Collar Length (inches)</label>
+                            <input type="number" id="collarLength" value="16" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="collarLengthAllowance">Allowance (inches)</label>
+                            <input type="number" id="collarLengthAllowance" value="0.5" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="collarWidth">Collar Width (inches)</label>
+                            <input type="number" id="collarWidth" value="2" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="collarWidthAllowance">Allowance (inches)</label>
+                            <input type="number" id="collarWidthAllowance" value="0.5" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="part-section">
+                    <h3 class="part-title">Cuff Part</h3>
+                    <div class="measurement-grid">
+                        <div class="input-group">
+                            <label for="cuffLength">Cuff Length (inches)</label>
+                            <input type="number" id="cuffLength" value="10" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="cuffLengthAllowance">Allowance (inches)</label>
+                            <input type="number" id="cuffLengthAllowance" value="0.5" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="cuffWidth">Cuff Width (inches)</label>
+                            <input type="number" id="cuffWidth" value="2.5" min="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="cuffWidthAllowance">Allowance (inches)</label>
+                            <input type="number" id="cuffWidthAllowance" value="0.5" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-calculate" id="calculateBtn">Calculate Fabric Consumption</button>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">Calculation Results</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-title">Body Part</div>
+                        <div class="result-value" id="bodyResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Sleeve Part</div>
+                        <div class="result-value" id="sleeveResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Collar Part</div>
+                        <div class="result-value" id="collarResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Cuff Part</div>
+                        <div class="result-value" id="cuffResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Collar Band</div>
+                        <div class="result-value" id="collarBandResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Pocket</div>
+                        <div class="result-value" id="pocketResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Yoke</div>
+                        <div class="result-value" id="yokeResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Wastage</div>
+                        <div class="result-value" id="wastageResult">0.00</div>
+                        <div class="result-unit">Yards</div>
+                    </div>
+                </div>
+                
+                <div class="total-consumption">
+                    <div class="total-title">Total Fabric Required</div>
+                    <div class="total-value" id="totalResult">0.00</div>
+                    <div class="result-unit">Yards</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="formula-section">
+            <h2 class="formula-title">Calculation Formulas</h2>
+            
+            <div class="formula">
+                Body Part = ((Body Length + Allowance) * (1/2 Chest + Allowance) * 2 * 12) / (Fabric Width * 36 * 2.54) (in Yds)
+            </div>
+            
+            <div class="formula">
+                Sleeve Part = ((Sleeve Length + Allowance) * (Armhole Straight + Allowance) * 2 * 12) / (Fabric Width * 36 * 2.54) (in Yds)
+            </div>
+            
+            <div class="formula">
+                Collar Part = ((Collar Length + Allowance) * (Collar Width + Allowance) * 2 * 12) / (Fabric Width * 36 * 2.54) (in Yds)
+            </div>
+            
+            <div class="formula">
+                Cuff Part = ((Cuff Length + Allowance) * (Cuff Width + Allowance) * 2 * 12) / (Fabric Width * 36 * 2.54) (in Yds)
+            </div>
+            
+            <p>Note: For simplicity, this calculator assumes standard values for Collar Band, Pocket, and Yoke parts. In a production environment, these would be calculated based on actual measurements.</p>
+        </div>
+        
+        <footer>
+            <p>Woven Shirt Fabric Consumption Calculator &copy; 2023 | Designed for Garment Production Projects</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('calculateBtn').addEventListener('click', calculateConsumption);
+        
+        function calculateConsumption() {
+            // Get input values
+            const fabricWidth = parseFloat(document.getElementById('fabricWidth').value);
+            const wastagePercent = parseFloat(document.getElementById('wastage').value);
+            
+            // Body part
+            const bodyLength = parseFloat(document.getElementById('bodyLength').value);
+            const bodyLengthAllowance = parseFloat(document.getElementById('bodyLengthAllowance').value);
+            const chest = parseFloat(document.getElementById('chest').value);
+            const chestAllowance = parseFloat(document.getElementById('chestAllowance').value);
+            
+            // Sleeve part
+            const sleeveLength = parseFloat(document.getElementById('sleeveLength').value);
+            const sleeveLengthAllowance = parseFloat(document.getElementById('sleeveLengthAllowance').value);
+            const armhole = parseFloat(document.getElementById('armhole').value);
+            const armholeAllowance = parseFloat(document.getElementById('armholeAllowance').value);
+            
+            // Collar part
+            const collarLength = parseFloat(document.getElementById('collarLength').value);
+            const collarLengthAllowance = parseFloat(document.getElementById('collarLengthAllowance').value);
+            const collarWidth = parseFloat(document.getElementById('collarWidth').value);
+            const collarWidthAllowance = parseFloat(document.getElementById('collarWidthAllowance').value);
+            
+            // Cuff part
+            const cuffLength = parseFloat(document.getElementById('cuffLength').value);
+            const cuffLengthAllowance = parseFloat(document.getElementById('cuffLengthAllowance').value);
+            const cuffWidth = parseFloat(document.getElementById('cuffWidth').value);
+            const cuffWidthAllowance = parseFloat(document.getElementById('cuffWidthAllowance').value);
+            
+            // Calculate consumption for each part
+            const bodyConsumption = calculatePart(bodyLength, bodyLengthAllowance, chest, chestAllowance, fabricWidth);
+            const sleeveConsumption = calculatePart(sleeveLength, sleeveLengthAllowance, armhole, armholeAllowance, fabricWidth);
+            const collarConsumption = calculatePart(collarLength, collarLengthAllowance, collarWidth, collarWidthAllowance, fabricWidth);
+            const cuffConsumption = calculatePart(cuffLength, cuffLengthAllowance, cuffWidth, cuffWidthAllowance, fabricWidth);
+            
+            // For simplicity, using fixed values for other parts
+            const collarBandConsumption = 0.05;
+            const pocketConsumption = 0.08;
+            const yokeConsumption = 0.12;
+            
+            // Calculate total without wastage
+            const totalWithoutWastage = bodyConsumption + sleeveConsumption + collarConsumption + 
+                                       cuffConsumption + collarBandConsumption + pocketConsumption + yokeConsumption;
+            
+            // Calculate wastage
+            const wastageAmount = totalWithoutWastage * (wastagePercent / 100);
+            
+            // Calculate total with wastage
+            const totalWithWastage = totalWithoutWastage + wastageAmount;
+            
+            // Display results
+            document.getElementById('bodyResult').textContent = bodyConsumption.toFixed(2);
+            document.getElementById('sleeveResult').textContent = sleeveConsumption.toFixed(2);
+            document.getElementById('collarResult').textContent = collarConsumption.toFixed(2);
+            document.getElementById('cuffResult').textContent = cuffConsumption.toFixed(2);
+            document.getElementById('collarBandResult').textContent = collarBandConsumption.toFixed(2);
+            document.getElementById('pocketResult').textContent = pocketConsumption.toFixed(2);
+            document.getElementById('yokeResult').textContent = yokeConsumption.toFixed(2);
+            document.getElementById('wastageResult').textContent = wastageAmount.toFixed(2);
+            document.getElementById('totalResult').textContent = totalWithWastage.toFixed(2);
+        }
+        
+        function calculatePart(length, lengthAllowance, width, widthAllowance, fabricWidth) {
+            // Formula: ((Length + Allowance) * (Width + Allowance) * 2 * 12) / (Fabric Width * 36 * 2.54)
+            const numerator = (length + lengthAllowance) * (width + widthAllowance) * 2 * 12;
+            const denominator = fabricWidth * 36 * 2.54;
+            return numerator / denominator;
+        }
+        
+        // Calculate on page load with default values
+        window.onload = calculateConsumption;
+    </script>
+</body>
+</html>
